@@ -64,3 +64,89 @@ $ forge --help
 $ anvil --help
 $ cast --help
 ```
+
+
+
+
+--- 
+
+# CONTRATO
+
+INPUT -> Lucas deposita 100 TOKENS
+INPUT -> Aluno deposit 1 TOKEN
+
+REQUIRE :: Só pode interagir uma vez
+
+OUTPUT <- Aluno sacar 1 x 2 TOKEN
+
+
+Faça uma chama usando cast de approve no seguinte formato
+
+- Approve no Erc20: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+- De 100 Tokens para o contrato: 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+
+
+Faça uma chama usando cast de approve no seguinte formato
+
+- Chame a funcao found no contrato: 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+- chame a funcao getBalance no contrao: 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+
+
+# 1. Approve no ERC20 (Token) - 100 tokens para o contrato Reward
+cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 \
+  "approve(address,uint256)" \
+  0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 \
+  100000000000000000000 \
+  --rpc-url http://localhost:8545 \
+  --account testff80
+
+# 2. Chamar a função found no contrato Reward
+cast send 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 \
+  "found()" \
+  --rpc-url http://localhost:8545 \
+  --account testff80
+
+# 3. Chamar a função getBalance no contrato Reward (view function)
+cast call 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 \
+  "getBalance()" \
+  --rpc-url http://localhost:8545
+
+
+
+## ALUNO
+## ALUNO
+## ALUNO
+## ALUNO
+## ALUNO
+
+
+# 1. Approve no ERC20 (Token) - 100 tokens para o contrato Reward
+cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 \
+  "approve(address,uint256)" \
+  0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 \
+  1000000000000000000 \
+  --rpc-url http://localhost:8545 \
+  --private-key 0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d
+
+# 2. Chamar a função deposit no contrato Reward
+cast send 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 \
+  "deposit()" \
+  --rpc-url http://localhost:8545 \
+  --private-key 0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d
+
+# 3. Chamar a função claim no contrato Reward
+cast send 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 \
+  "claim()" \
+  --rpc-url http://localhost:8545 \
+  --private-key 0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d
+
+# 3. Chamar a função getBalance no contrato Reward (view function)
+cast call 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 \
+  "getBalance()" \
+  --rpc-url http://localhost:8545
+
+
+cast call 0x5FbDB2315678afecb367f032d93F642f64180aa3 \
+  "balanceOf()" \
+  0x70997970C51812dc3A010C7d01b50e0d17dc79C8 \
+  --rpc-url http://localhost:8545
