@@ -93,23 +93,23 @@ Faça uma chama usando cast de approve no seguinte formato
 
 
 # 1. Approve no ERC20 (Token) - 100 tokens para o contrato Reward
-cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 \
+cast send 0x70ed51B53FB968083349B8B037DDF23a0CB36Ae8 \
   "approve(address,uint256)" \
-  0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 \
+  0x7FbF2586957eEc6252CD89EeeC033Af6CbF33c6E \
   100000000000000000000 \
-  --rpc-url http://localhost:8545 \
+  --rpc-url https://sepolia.gateway.tenderly.co \
   --account testff80
 
 # 2. Chamar a função found no contrato Reward
-cast send 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 \
+cast send 0x7FbF2586957eEc6252CD89EeeC033Af6CbF33c6E \
   "found()" \
-  --rpc-url http://localhost:8545 \
+  --rpc-url https://sepolia.gateway.tenderly.co \
   --account testff80
 
 # 3. Chamar a função getBalance no contrato Reward (view function)
-cast call 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 \
+cast call 0x7FbF2586957eEc6252CD89EeeC033Af6CbF33c6E \
   "getBalance()" \
-  --rpc-url http://localhost:8545
+  --rpc-url https://sepolia.gateway.tenderly.co
 
 
 

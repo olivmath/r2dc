@@ -18,8 +18,15 @@ contract Reward {
         r2dc = Token(token);
     }
 
+    modifier onlyOwner() {
+        if (msg.sender != owner) {
+            revert("Only owner");
+        }
+        _;
+    }
+
     // INPUT -> Lucas deposita 100 TOKENS
-    function found() public {
+    function found() public onlyOwner {
         if (100 * 1e18 != r2dc.allowance(msg.sender, address(this))) {
             revert("Insufficient Allowance");
         }
@@ -74,5 +81,50 @@ contract Reward {
     // Check the contract's token balance
     function getBalance() public view returns (uint256) {
         return r2dc.balanceOf(address(this));
+    }
+
+    // Read helpers
+    function getToken() public view returns (address) {
+        return address(r2dc);
+    }
+
+    function allowanceToThis(address owner_) public view returns (uint256) {
+        return r2dc.allowance(owner_, address(this));
+    }
+
+    function canDeposit(address student) public view returns (bool) {
+        return deposited[student] == false && r2dc.allowance(student, address(this)) >= 1 * 1e18;
+    }
+
+    function canFound(address funder) public view returns (bool) {
+        return r2dc.allowance(funder, address(this)) >= 100 * 1e18;
+    }
+
+    function claimAmount(address student) public view returns (uint256) {
+        return deposited[student] ? 2 * 1e18 : 0;
+    }
+
+    function claimsCapacity() public view returns (uint256) {
+        return r2dc.balanceOf(address(this)) / (2 * 1e18);
+    }
+
+    function depositAmount() public pure returns (uint256) {
+        return 1 * 1e18;
+    }
+
+    function foundingAmount() public pure returns (uint256) {
+        return 100 * 1e18;
+    }
+
+    function tokenName() public view returns (string memory) {
+        return r2dc.name();
+    }
+
+    function tokenSymbol() public view returns (string memory) {
+        return r2dc.symbol();
+    }
+
+    function tokenDecimals() public view returns (uint8) {
+        return r2dc.decimals();
     }
 }
