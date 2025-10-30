@@ -12,7 +12,7 @@ contract Deploy is Script {
 
     function run() public {
         vm.startBroadcast();
-        
+
         token = new Token(whitelist);
 
         vm.stopBroadcast();

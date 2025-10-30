@@ -11,10 +11,10 @@ contract Deploy is Script {
 
     function run() public {
         vm.startBroadcast();
-        
+
         rw = new Reward(0x70ed51B53FB968083349B8B037DDF23a0CB36Ae8);
 
-        // 
+        //
 
         vm.stopBroadcast();
     }

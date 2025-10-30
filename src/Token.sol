@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.13;
 
-
 // ERC20
 contract Token {
+    error InsufficientAmount();
+    error InsufficientAllowance();
+
     string public name = "Road 2 Dev Connect";
     string public symbol = "R2DC";
     uint8 public decimals = 18;
@@ -11,8 +13,8 @@ contract Token {
 
     address public owner;
 
-    mapping (address owner => uint256 balance) _balance;
-    mapping (address owner => mapping(address spender => uint256 amount)) _allowance;
+    mapping(address owner => uint256 balance) _balance;
+    mapping(address owner => mapping(address spender => uint256 amount)) _allowance;
 
     event Transfer(address from, address to, uint256 amount);
     event Approval(address owner, address spender, uint256 amount);
@@ -33,13 +35,13 @@ contract Token {
 
     function transferFrom(address _from, address _to, uint256 _value) public returns (bool success) {
         uint256 fromBalance = balanceOf(_from);
-        if (fromBalance < _value){
-            revert("Insufficient amount");
+        if (fromBalance < _value) {
+            revert InsufficientAmount();
         }
 
         uint256 allowed = allowance(_from, msg.sender);
-        if (allowed < _value){
-            revert("Insufficient allowance");
+        if (allowed < _value) {
+            revert InsufficientAllowance();
         }
 
         _balance[_from] -= _value;
@@ -53,9 +55,9 @@ contract Token {
 
     function transfer(address _to, uint256 _value) public returns (bool success) {
         uint256 fromBalance = balanceOf(msg.sender);
-        
-        if (fromBalance < _value){
-            revert("Insufficient amount");
+
+        if (fromBalance < _value) {
+            revert InsufficientAmount();
         }
 
         _balance[msg.sender] -= _value;
@@ -72,13 +74,11 @@ contract Token {
         _balance[msg.sender] = 1000 * 1e18;
         emit Transfer(address(0), msg.sender, 1000 * 1e18);
 
-
-        for (uint i = 0; i < whitelist.length; i++) {
+        for (uint256 i = 0; i < whitelist.length; i++) {
             address user = whitelist[i];
             _balance[user] = 1 * 1e18;
             totalSupply = 1 * 1e18;
             emit Transfer(address(0), user, 1000 * 1e18);
         }
-
     }
 }

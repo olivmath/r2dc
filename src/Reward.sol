@@ -4,6 +4,13 @@ pragma solidity ^0.8.13;
 import {Token} from "./Token.sol";
 
 contract Reward {
+    error OnlyOwner();
+    error InsufficientAllowance();
+    error DepositFail();
+    error YouAlreadyDoThis();
+    error YouMustDepositFirst();
+    error ClaimFail();
+
     address public owner;
     Token r2dc;
 
@@ -20,7 +27,7 @@ contract Reward {
 
     modifier onlyOwner() {
         if (msg.sender != owner) {
-            revert("Only owner");
+            revert OnlyOwner();
         }
         _;
     }
@@ -28,12 +35,12 @@ contract Reward {
     // INPUT -> Lucas deposita 100 TOKENS
     function found() public onlyOwner {
         if (100 * 1e18 != r2dc.allowance(msg.sender, address(this))) {
-            revert("Insufficient Allowance");
+            revert InsufficientAllowance();
         }
 
         bool ok = r2dc.transferFrom(msg.sender, address(this), 100 * 1e18);
         if (ok != true) {
-            revert("Deposit Fail");
+            revert DepositFail();
         }
 
         emit Founded();
@@ -43,16 +50,16 @@ contract Reward {
     function deposit() public {
         // REQUIRE :: Só pode interagir uma vez
         if (deposited[msg.sender] == true) {
-            revert("You already do this");
+            revert YouAlreadyDoThis();
         }
 
         if (1 * 1e18 != r2dc.allowance(msg.sender, address(this))) {
-            revert("Insufficient Allowance");
+            revert InsufficientAllowance();
         }
 
         bool ok = r2dc.transferFrom(msg.sender, address(this), 1 * 1e18);
         if (ok != true) {
-            revert("Deposit Fail");
+            revert DepositFail();
         }
 
         deposited[msg.sender] = true;
@@ -63,16 +70,17 @@ contract Reward {
     // OUTPUT <- Aluno sacar 1 x 2 TOKEN
     function claim() public {
         if (deposited[msg.sender] != true) {
-            revert("You must deposit first!");
+            revert YouMustDepositFirst();
         }
 
         bool ok = r2dc.transfer(msg.sender, 2 * 1e18);
         if (ok != true) {
-            revert("Claim Fail");
+            revert ClaimFail();
         }
 
         emit Claimed(msg.sender);
     }
+
     // Check if a student has already deposited
     function getDeposit(address student) public view returns (bool) {
         return deposited[student];
