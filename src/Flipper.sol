@@ -26,7 +26,7 @@ contract Flipper {
     error TooFlips();
     error NoAuth();
 
-    uint256 private constant PRICE = 1 ether;
+    uint256 private constant PRICE = 0.0001 ether;
     uint32 private constant MAX_FLIPS = 10;
 
     struct State {
@@ -79,7 +79,7 @@ contract Flipper {
             revert YouAlreadyReceived();
         }
 
-        usersMap[msg.sender].payed == true;
+        usersMap[msg.sender].payed = true;
 
         bool ok = r2dc.transfer(msg.sender, 1 * 1e18);
         if (ok == false) {
